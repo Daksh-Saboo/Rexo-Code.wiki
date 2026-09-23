@@ -97,7 +97,6 @@
 
 ## 🗺️ Project
 
-* [Roadmap](Roadmap)
 * [Changelog](Changelog)
 * [Releases](Releases)
 * [License](License)
@@ -106,4 +105,3 @@
 
 * [Discord](Discord)
 * [Support](Support)
-* [Security Reporting](Security-Reporting)
