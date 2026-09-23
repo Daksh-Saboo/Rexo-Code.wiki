@@ -174,6 +174,4 @@ Then each project can use those global capabilities without recreating the confi
 * [[Environment Variables](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#)
 * [[Providers](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#)
 * [[Models](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#)
-* [[Custom Commands](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#)
-* [[Skills](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#)
 * [[MCP](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#)
