@@ -70,7 +70,6 @@
 ## ⌨️ CLI Reference
 
 * [CLI Options](CLI-Options)
-* [Interactive Commands](Interactive-Commands)
 * [Keyboard Shortcuts](Keyboard-Shortcuts)
 * [Shell Mode](Shell-Mode)
 * [Output Formats](Output-Formats)
