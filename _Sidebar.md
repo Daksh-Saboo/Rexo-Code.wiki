@@ -54,7 +54,6 @@
 
 ## 🧩 Extensibility
 
-* [Skills](Skills)
 * [MCP](MCP)
 
 ## 💬 Sessions
