@@ -72,7 +72,6 @@
 * [CLI Options](CLI-Options)
 * [Keyboard Shortcuts](Keyboard-Shortcuts)
 * [Shell Mode](Shell-Mode)
-* [Output Formats](Output-Formats)
 
 ## 🧰 Troubleshooting
 
