@@ -55,7 +55,6 @@
 ## 🧩 Extensibility
 
 * [Skills](Skills)
-* [Custom Commands](Custom-Commands)
 * [MCP](MCP)
 
 ## 💬 Sessions
