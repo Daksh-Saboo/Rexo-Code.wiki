@@ -12,8 +12,3 @@ This is useful when:
 * A tool action needs to be undone
 * You want to return to an earlier state while experimenting
 
-## ⚠️ Notes
-
-Rewind behavior depends on the type of action being reverted. Review important changes before continuing.
-
-For shell-specific undo behavior, see [Shell Mode](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Shell-Mode).
