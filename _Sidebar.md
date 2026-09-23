@@ -17,7 +17,6 @@
 
 * [Overview](Configuration-Overview)
 * [Global Configuration](Global-Configuration)
-* [Workspace Configuration](Workspace-Configuration)
 * [Environment Variables](Environment-Variables)
 * [Credentials](Credentials)
 * [Providers](Providers)
