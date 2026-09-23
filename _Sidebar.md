@@ -31,16 +31,6 @@
 * [Streaming](Streaming)
 * [Headless Mode](Headless-Mode)
 
-## 🛠️ Tools
-
-* [Tool Overview](Tool-Overview)
-* [Filesystem](Filesystem)
-* [Search](Search)
-* [File Editing](File-Editing)
-* [Terminal](Terminal)
-* [Git](Git)
-* [@File References](File-References)
-
 ## 🔐 Security
 
 * [Security Model](Security-Model)
