@@ -24,7 +24,7 @@ You do **not** need Rust installed when using a packaged Rexo release.
 
 Download the latest release from:
 
-**[[Rexo Code Releases](https://github.com/Daksh-Saboo/Rexo-Code/releases)](https://github.com/Daksh-Saboo/Rexo-Code/releases)**
+**[Rexo Code Releases](https://github.com/Daksh-Saboo/Rexo-Code/releases)**
 
 Open the latest release and find the Linux package under **Assets**.
 
@@ -201,11 +201,11 @@ rexo --model <model>
 
 For more information:
 
-→ **[[Providers](https://chatgpt.com/Configuration/Providers)](../Configuration/Providers)**
+→ **[Providers](Providers)**
 
-→ **[[Models](https://chatgpt.com/Configuration/Models)](../Configuration/Models)**
+→ **[Models](Models)**
 
-→ **[[Credentials](https://chatgpt.com/Configuration/Credentials)](../Configuration/Credentials)**
+→ **[Credentials](Credentials)**
 
 ---
 
@@ -255,11 +255,11 @@ These controls are designed to keep agent operations within the intended project
 
 Learn more:
 
-→ **[[Security Model](https://chatgpt.com/Security/Security-Model)](../Security/Security-Model)**
+→ **[Security Model](Security-Model)**
 
-→ **[[Workspace Boundaries](https://chatgpt.com/Security/Workspace-Boundaries)](../Security/Workspace-Boundaries)**
+→ **[Workspace Boundaries](Security-Model)**
 
-→ **[[Permission Engine](https://chatgpt.com/Security/Permission-Engine)](../Security/Permission-Engine)**
+→ **[Permission Engine](Security-Model)**
 
 ---
 
@@ -456,7 +456,7 @@ Then verify the selected model:
 /model
 ```
 
-See **[[Credentials](https://chatgpt.com/Configuration/Credentials)](../Configuration/Credentials)** and **[[Providers](https://chatgpt.com/Configuration/Providers)](../Configuration/Providers)** for provider-specific configuration.
+See **[Credentials](Credentials)** and **[Providers](Providers)** for provider-specific configuration.
 
 ---
 
@@ -491,7 +491,7 @@ cargo run
 
 For the complete development workflow:
 
-→ **[[Building From Source](https://chatgpt.com/Development/Building-From-Source)](../Development/Building-From-Source)**
+→ **[Building From Source](Building-From-Source)**
 
 ---
 
@@ -501,17 +501,17 @@ Rexo is now installed on Linux.
 
 Continue with:
 
-**[[First Run](https://chatgpt.com/c/First-Run)](First-Run)**
+**[First Run](Quick-Start)**
 Complete the initial setup.
 
-**[[Quick Start](https://chatgpt.com/c/Quick-Start)](Quick-Start)**
+**[Quick Start](Quick-Start)**
 Run your first coding task.
 
-**[[Configuration](https://chatgpt.com/Configuration/Configuration-Overview)](../Configuration/Configuration-Overview)**
+**[Configuration](Configuration-Overview)**
 Learn how Rexo configuration works.
 
-**[[Providers](https://chatgpt.com/Configuration/Providers)](../Configuration/Providers)**
+**[Providers](Providers)**
 Configure your AI provider and model.
 
-**[[Security](https://chatgpt.com/Security/Security-Model)](../Security/Security-Model)**
+**[Security](Security-Model)**
 Understand Rexo's security model.

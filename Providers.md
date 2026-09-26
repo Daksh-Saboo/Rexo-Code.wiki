@@ -1,52 +1,167 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>🤖 Providers</h1><p>Rexo Code is designed to be <strong>provider-agnostic</strong>, allowing you to connect it to different AI providers and compatible API endpoints.</p><p>A provider determines where Rexo sends requests and which models are available to the agent.</p><hr><h2>🧠 What Is a Provider?</h2><p>An AI provider is the service that supplies the model Rexo uses.</p><p>The basic flow is:</p><pre><code class="language-text">Rexo Code
+# 🤖 Providers
+
+Rexo Code is **provider-agnostic**: a provider determines where Rexo
+sends requests and which models are available. Switching providers
+doesn't change anything else about how Rexo works — the same tools,
+permission system, and terminal UI sit on top of whichever one you
+connect.
+
+```text
+Rexo Code
     ↓
-Provider
+Provider (wire protocol + auth)
     ↓
 AI Model
     ↓
 Response
-</code></pre><p>Rexo handles the coding-agent workflow, while the configured provider handles model inference.</p><hr><h2>⚙️ Provider Configuration</h2><p>A provider configuration generally contains:</p>
-Setting | Purpose
--- | --
-Provider | Selects the AI service
-Model | Selects the model to use
-API Key | Authenticates requests
-Base URL | Specifies the API endpoint when required
-Additional Settings | Provider-specific configuration
-
-<p>The exact settings depend on the provider and API format being used.</p><hr><h2>🔑 Authentication</h2><p>Most providers require authentication before Rexo can make requests.</p><p>Common authentication methods include:</p><ul><li><p>API keys</p></li><li><p>Access tokens</p></li><li><p>Provider-specific credentials</p></li></ul><p>Credentials should be stored securely.</p><p>See <a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Credentials</a> for more information.</p><hr><h2>🌐 API Endpoints</h2><p>Some providers allow requests to be sent through a custom or OpenAI-compatible endpoint.</p><p>A provider configuration may therefore contain a base URL such as:</p><pre><code class="language-text">https://example.com/v1
-</code></pre><p>Custom endpoints can be useful for:</p><ul><li><p>Self-hosted models</p></li><li><p>OpenAI-compatible services</p></li><li><p>Local inference servers</p></li><li><p>Proxies</p></li><li><p>Custom deployments</p></li></ul><p>Only use endpoints that you trust.</p><hr><h2>🧩 OpenAI-Compatible Providers</h2><p>Rexo can work with providers that expose an <strong>OpenAI-compatible API</strong>, where supported by the configured integration.</p><p>The general structure is:</p><pre><code class="language-text">Rexo Code
-    ↓
-OpenAI-Compatible API
-    ↓
-Provider
-    ↓
-Model
-</code></pre><p>This allows compatible services to be used without requiring Rexo to be tightly coupled to a single AI provider.</p><hr><h2>🤖 Models</h2><p>A provider can expose multiple models.</p><p>For example:</p><pre><code class="language-text">Provider
-├── Model A
-├── Model B
-└── Model C
-</code></pre><p>The selected model determines which AI model processes Rexo's requests.</p><p>Model availability, capabilities, context limits, pricing, and supported features are determined by the provider.</p><p>See <a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Models</a> for more information.</p><hr><h2>🔄 Switching Providers</h2><p>You can change providers when your workflow requires a different model or service.</p><p>For example:</p><pre><code class="language-text">Project A
-└── Provider A
-    └── Model A
-
-Project B
-└── Provider B
-    └── Model B
-</code></pre><p>This allows different projects or workflows to use different AI backends where your configuration supports it.</p><hr><h2>📁 Global &amp; Workspace Providers</h2><p>Provider configuration can be organized according to its scope.</p><h3>Global</h3><p>Use global configuration when you want a provider and model available as your general Rexo setup.</p><pre><code class="language-text">Global
-└── Provider
-    └── Default Model
-</code></pre><h3>Workspace</h3><p>Use workspace configuration when a particular project requires different provider settings.</p><pre><code class="language-text">Workspace
-└── Provider
-    └── Project Model
-</code></pre><p>See:</p><ul><li><p><a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Global Configuration</a></p></li><li><p><a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Workspace Configuration</a></p></li></ul><hr><h2>🔒 Security</h2><p>Provider configuration can contain sensitive credentials.</p><p><strong>Never commit API keys or access tokens to Git.</strong></p><p>Use environment variables or another secure credential mechanism when appropriate.</p><p>If a credential is accidentally exposed, revoke or rotate it immediately.</p><hr><h2>🛠️ Troubleshooting</h2><p>If Rexo cannot connect to a provider, check:</p><ol><li><p>The provider is configured correctly.</p></li><li><p>The selected model exists and is available.</p></li><li><p>The API key or credential is valid.</p></li><li><p>The API endpoint is correct.</p></li><li><p>Your account has access to the selected model.</p></li><li><p>Your network can reach the provider.</p></li><li><p>The provider's API is currently available.</p></li></ol><p>If using a custom endpoint, verify that it implements the API format expected by the configured provider.</p><hr><h2>📚 Related Pages</h2><ul><li><p><a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Configuration Overview</a></p></li><li><p><a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Global Configuration</a></p></li><li><p><a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Workspace Configuration</a></p></li><li><p><a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Environment Variables</a></p></li><li><p><a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Credentials</a></p></li><li><p><a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Models</a></p></li><li><p><a href="https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#">Troubleshooting</a></p></li></ul></body></html><!--EndFragment-->
-</body>
-</html># 🤖 Providers
-
-Rexo Code is designed to be **provider-agnostic**, allowing you to connect it to different AI providers and compatible API endpoints.
-
-A provider determines where Rexo sends requests and which models are available to the agent.
+```
 
 ---
+
+## 🧬 Two kinds of driver
+
+Every provider Rexo talks to falls into one of two categories:
+
+### OpenAI-compatible
+
+Most providers — including most "custom endpoints" — speak the same
+`/chat/completions`-shaped protocol OpenAI's API defined. Rexo has one
+shared HTTP client for all of these; only the base URL, model name, and
+key differ.
+
+| Provider | Notes |
+| :--- | :--- |
+| OpenAI | the reference implementation of this protocol |
+| NVIDIA NIM | many open models, some with a free tier |
+| OpenRouter | one key routes to many providers/models |
+| Groq | very fast inference, generous free tier |
+| Together AI | wide open-model selection |
+| Fireworks AI | strong, inexpensive coding models |
+| Mistral | requires a key |
+| DeepSeek | very fast, inexpensive coding models |
+| Cerebras | very fast inference, free tier for open models |
+| DeepInfra | requires a key |
+| xAI (Grok) | requires a key |
+| SambaNova Cloud | OpenAI-compatible; free tier for some models |
+| Hugging Face Inference | provider-router; base URL from their docs |
+| Cloudflare Workers AI | account-specific endpoint |
+| GitHub Models | base URL from GitHub's docs |
+| Hyperbolic | requires a key |
+| AI21 Labs | requires a key |
+| Local servers (Ollama, vLLM, LM Studio, llama.cpp) | any OpenAI-compatible local server |
+| Custom endpoint | any OpenAI-compatible API you point at yourself |
+
+### Native drivers
+
+A few providers have a genuinely different wire protocol — different
+auth header, different request/response shape, different streaming
+format — and get a real, dedicated driver instead of being forced
+through the OpenAI-compatible client (which would just 401 or 400 no
+matter what key you gave it):
+
+| Provider | What's different |
+| :--- | :--- |
+| **Google Gemini** | `x-goog-api-key` auth, `contents`/`functionCall` request shape, its own SSE streaming format |
+| **Anthropic (Claude)** | `x-api-key` + `anthropic-version` headers, content-block messages (`tool_use`/`tool_result` blocks instead of a separate tool role), `content_block_*` SSE streaming with incrementally-reassembled tool-call arguments |
+
+Not every provider has a native driver yet — **Cohere** and **AWS
+Bedrock** don't, and aren't in the connect catalog for exactly that
+reason: listed-but-broken is worse than not listed. See [Roadmap](Roadmap).
+
+---
+
+## 🔌 Connecting a provider
+
+```text
+/connect
+```
+
+Opens a searchable, arrow-key-navigable catalog of providers. Picking
+one asks for whatever it needs — an API key, a base URL, a model — and
+saves it to your global config (or session-only, your choice).
+
+For a **custom endpoint**, you're also asked which wire format it
+actually speaks:
+
+```text
+OpenAI-compatible     — the /chat/completions shape most endpoints use
+Anthropic-native       — Messages API shape
+Google Gemini-native   — generateContent shape
+```
+
+This matters if you're pointing Rexo at a self-hosted proxy in front of
+Anthropic's or Gemini's real API rather than an OpenAI-compatible one —
+guessing wrong used to mean a confusing, unexplained 401.
+
+Other ways to configure a provider:
+
+```text
+/api set               set the current provider/model for this session
+/api set --permanent   save it to global config
+/provider add           add a new provider profile
+/model                  switch models within the current provider
+```
+
+See [Configuration Overview](Configuration-Overview) and
+[Global Configuration](Global-Configuration) for where these settings
+actually get written.
+
+---
+
+## 🔑 Authentication
+
+Most providers need an API key. Rexo resolves one from, in order:
+
+1. A key entered through `/connect` or `/api set`, saved to your
+   credential store
+2. The provider's own conventional environment variable, where one
+   exists (e.g. `ANTHROPIC_API_KEY` — the same variable Anthropic's own
+   tools already read, so a key you've set for other tooling just
+   works)
+3. A REXO-namespaced fallback: `REXO_<PROVIDER>_API_KEY`
+
+**Never commit an API key to Git.** See [Credentials](Credentials) and
+[Environment Variables](Environment-Variables) for the full detail —
+and `rexo doctor` to confirm a key actually resolves, without ever
+printing its value.
+
+---
+
+## 🌍 Global vs. workspace
+
+```text
+Global
+└── default provider + model — used everywhere by default
+
+Workspace (rexo.toml)
+└── override — used only in this project
+```
+
+A workspace-level override lets one project use a different
+provider/model than your global default without touching your general
+setup. See [Global Configuration](Global-Configuration).
+
+---
+
+## 🛠️ Troubleshooting
+
+If Rexo can't reach a provider, check, roughly in order:
+
+1. Run `rexo doctor` — it checks exactly this: config, credential
+   resolution, and DNS reachability to the configured host.
+2. The model name is correct and your account actually has access to it.
+3. The base URL is correct (and, for a custom endpoint, that the wire
+   format you picked actually matches what it speaks).
+4. Your network can reach the provider at all.
+
+See [Provider Errors](Provider-Errors) for specific error messages.
+
+---
+
+## See also
+
+* [Models](Models)
+* [Credentials](Credentials)
+* [Environment Variables](Environment-Variables)
+* [Configuration Overview](Configuration-Overview)
+* [Provider Errors](Provider-Errors)

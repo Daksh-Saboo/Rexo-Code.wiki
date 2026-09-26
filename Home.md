@@ -30,11 +30,29 @@ while keeping a permission and security layer between the model and your machine
 
 </div>
 
+---
+
+<!--
+  SCREENSHOT / GIF PLACEHOLDER — main hero shot.
+  Suggested: a GIF of the full-screen TUI mid-session — header, streaming
+  response, a tool call being approved, and the input box — 1200px wide,
+  captured with a dark terminal theme. Upload it via a page edit
+  (drag-and-drop into the wiki editor, or commit into this wiki repo's
+  images/ folder) and update the path below.
+-->
+<p align="center">
+  <img src="images/rexo-hero.gif" alt="Rexo Code running in a terminal — full-screen TUI, streaming response, tool-call approval" width="850">
+  <br>
+  <sub><em>Rexo Code's full-screen terminal UI — replace with a real capture.</em></sub>
+</p>
+
+---
+
 ## 🚀 What is Rexo Code?
 
 **Rexo Code** is an open-source AI coding agent built in **Rust** for developers who want an AI-powered coding workflow directly inside their terminal.
 
-Rexo is designed around a **provider-agnostic architecture**, allowing you to use different AI providers, hosted models, or local model servers through a unified workflow.
+Rexo is designed around a **provider-agnostic architecture** — you're never locked into one AI company. Point it at a hosted API, a native provider driver, or a model running on your own machine, and the same terminal UI, permission system, and tool set work identically underneath.
 
 Instead of being tied to a single AI provider, Rexo gives you control over:
 
@@ -49,38 +67,62 @@ Instead of being tied to a single AI provider, Rexo gives you control over:
 
 ## ✨ What Can Rexo Do?
 
-Rexo can work with your project through a controlled set of developer tools.
+Rexo works with your project through a controlled set of developer tools, gated by the same permission system on every call.
 
 ### 🔎 Understand Your Code
 * Explore project files
 * Read source code
 * Search files
-* Build project context
-* Follow `@file` references
+* Build project context automatically (project type, top-level tree, README excerpt, `REXO.md`)
+* Follow `@file` references with an ignore-aware, searchable picker
 
 ### ✏️ Modify Your Project
-* Edit files
-* Create files
-* Delete files
-* Apply changes through the agent
+* Edit files, create files, delete files
+* Single-level undo for the most recent file change (`/undo`, Ctrl+Shift+_)
+* Apply changes through the agent, with a permission prompt for anything that isn't read-only
 
 ### 💻 Work With Your Terminal
 * Run terminal commands
-* Use shell mode
-* Execute multi-step tasks
-* Return machine-readable output
+* Use shell mode (`!`) to run raw shell commands without going through the model
+* Execute multi-step tasks with a bounded, safety-limited tool-calling loop
+* Return machine-readable output for scripting (`--output json`)
 
 ### 🌿 Work With Git
-Rexo includes Git tooling for working with repositories while keeping Git-related operations subject to its permission and security model.
+Rexo includes Git tooling for working with repositories — status, diffs, commits — while keeping Git-write operations subject to its permission and security model.
 
 ### 🧩 Extend Your Workflow
-Rexo supports:
-* Skills
-* Custom commands
-* Session persistence
-* Provider switching
-* Model switching
-* MCP configuration
+* **Skills** — reusable, keyword-triggered project/global instructions
+* **Custom commands** — your own slash commands with `$ARGUMENTS`/`$1..$9`
+* **Session persistence** — resume, branch, fork, rewind a conversation
+* **Provider & model switching** — live, no restart
+* **MCP** — a real stdio JSON-RPC client that connects external tool servers
+* **Lifecycle hooks** — run your own shell commands around tool calls and session start/end
+* **Plugins** — installable bundles of skills, commands, and hooks
+* **Background jobs** — run a task without blocking the session you're in (see below)
+
+---
+
+## 🆕 New: Background Jobs & More
+
+Rexo Code's latest release adds real, non-blocking background execution:
+
+* **`/background <task>`** — hands a task off to run on its own, while you keep working in the same session
+* **`/agents run <name> <task>`** — runs a defined persona as a background job instead of blocking the session on it
+* **Ctrl+B** — an arrow-key-navigable panel showing every background job (running or finished), with its status, elapsed time, and full output
+* **`rexo doctor`** — a real diagnostic pass over your installation: config, provider, MCP servers, skills, permissions, network reachability, git, and shell — safe to paste into a bug report, since it never prints a credential's value
+* **A native Anthropic driver**, alongside the existing native Google Gemini driver, for providers whose wire protocol genuinely isn't OpenAI-compatible
+
+See **[Background Jobs](Background-Jobs)** and the **[Changelog](Changelog)** for the full picture, including what's honestly still scoped down (there's no workspace isolation between concurrent jobs yet — they share the same files on disk).
+
+<!--
+  SCREENSHOT / GIF PLACEHOLDER — background jobs panel.
+  Suggested: Ctrl+B panel open, showing 2–3 jobs in different states
+  (working / completed / failed), with the detail pane for the selected
+  job visible.
+-->
+<p align="center">
+  <img src="images/rexo-background-panel.gif" alt="The Ctrl+B background jobs panel showing running and completed jobs" width="750">
+</p>
 
 ---
 
@@ -88,43 +130,62 @@ Rexo supports:
 
 Rexo is not designed around a single AI provider.
 
-Supported provider types include:
-
 | Provider | Support |
 | :--- | :--- |
-| NVIDIA NIM | ✅ |
-| OpenAI-compatible APIs | ✅ |
+| Anthropic (Claude) | ✅ Native driver |
 | Google Gemini | ✅ Native driver |
-| Local model servers | ✅ |
-| Custom endpoints | ✅ |
+| NVIDIA NIM | ✅ |
+| OpenAI | ✅ |
 | OpenRouter | ✅ |
 | Groq | ✅ |
-| Together | ✅ |
-| Fireworks | ✅ |
+| Together AI | ✅ |
+| Fireworks AI | ✅ |
 | Mistral | ✅ |
 | DeepSeek | ✅ |
 | Cerebras | ✅ |
-| xAI | ✅ |
+| DeepInfra | ✅ |
+| xAI (Grok) | ✅ |
+| SambaNova Cloud | ✅ |
+| Hugging Face Inference | ✅ |
+| Cloudflare Workers AI | ✅ |
+| GitHub Models | ✅ |
+| Hyperbolic | ✅ |
+| AI21 Labs | ✅ |
+| Local model servers | ✅ |
+| Custom OpenAI-compatible endpoints | ✅ |
 
-Local model servers such as **Ollama, vLLM, LM Studio, and llama.cpp servers** can be used through the supported local/OpenAI-compatible interfaces.
+Local model servers such as **Ollama, vLLM, LM Studio, and llama.cpp servers** are supported through the `local` provider kind.
+
+A custom endpoint isn't assumed to be OpenAI-compatible by default anymore — `/connect` and the first-launch wizard both ask which wire format it actually speaks (OpenAI-compatible, Anthropic-native, or Gemini-native) before connecting.
+
+See **[Providers](Providers)** for the full picture, including how native drivers differ from the OpenAI-compatible ones.
 
 ---
 
 ## 🖥️ Built for the Terminal
 
-Rexo uses a persistent full-screen terminal interface. It includes:
+Rexo uses a persistent, full-screen terminal interface built on `ratatui`. It includes:
 
 * Live streaming responses
-* Provider and model pickers
-* Workspace information
-* Permission state
-* Scrollable conversation history
-* Command completion
-* Path completion
-* Interactive help
-* Session controls
+* Provider and model pickers (arrow-key, type-to-filter)
+* Workspace information and permission state in the header
+* A model-driven task list (Ctrl+T)
+* A background-jobs panel (Ctrl+B)
+* Scrollable conversation history with mouse-wheel support
+* Command and path completion
+* A full-screen interactive help browser (`/help`, `{?}`)
+* Session controls (`/resume`, `/branch`, `/fork`, `/rewind`)
 
-The interface is designed so that the terminal remains the central workspace instead of turning every request into a separate command-line invocation.
+The interface is designed so the terminal stays the central workspace instead of turning every request into a separate command-line invocation.
+
+<!--
+  SCREENSHOT / GIF PLACEHOLDER — TUI overview.
+  Suggested: a static screenshot annotated (or a short GIF) pointing out
+  the header, transcript, task panel, and input box.
+-->
+<p align="center">
+  <img src="images/rexo-tui-overview.png" alt="Annotated overview of the Rexo Code terminal UI" width="850">
+</p>
 
 ---
 
@@ -133,14 +194,13 @@ The interface is designed so that the terminal remains the central workspace ins
 Rexo does not automatically give the AI unlimited control over your machine.
 
 Its security system includes:
-* Workspace boundaries
-* Workspace trust
-* Permission prompts
-* Command-risk classification
-* Blocked operations
-* Session-level permissions
+* Workspace boundaries (every file operation is validated against the workspace root)
+* A startup workspace-trust dialog for folders you haven't worked in before
+* Permission prompts for anything that isn't read-only
+* Command-risk classification for shell commands
+* Session-level "always allow" grants, cleared automatically when you switch workspaces
 
-Commands can be classified as:
+Commands are classified as:
 
 ```text
 Automatic
@@ -158,6 +218,8 @@ n → Deny
 
 > **Important:** Rexo is not a complete OS sandbox. It runs with the permissions of the operating-system user running it. Its security system provides controls and hard stops around agent operations, but should not be treated as protection against a fully compromised operating system.
 
+See **[Security Model](Security-Model)** for the full detail.
+
 ---
 
 ## 🧠 Sessions
@@ -171,9 +233,9 @@ Rexo can persist conversations and restore them later.
 /rewind
 ```
 
-Sessions allow you to continue work, create named branches of a conversation, create forks, or rewind conversation history.
+Sessions let you continue work, create named branches of a conversation, fork off a divergence point, or rewind conversation history.
 
-`/rewind` affects conversation history only. It does **not** revert file changes.
+`/rewind` affects conversation history only. It does **not** revert file changes — see **[Rewind](Rewind)**.
 
 ---
 
@@ -190,8 +252,6 @@ Rexo can be extended with reusable project and global workflows.
         └── SKILL.md
 ```
 
-Use:
-
 ```text
 /skills
 /skill <name>
@@ -199,24 +259,18 @@ Use:
 
 ### Custom Commands
 
-Custom commands live inside:
-
 ```text
 .rexo/commands/
 ```
 
-They can use:
+Custom commands can use:
 
 ```text
 $ARGUMENTS
-$1
-$2
-$3
-...
-$9
+$1  $2  $3  ...  $9
 ```
 
-This allows you to turn frequently repeated workflows into reusable slash commands.
+This turns frequently repeated workflows into reusable slash commands. See **[Skills](Skills)** and **[Custom Commands](Custom-Commands)**.
 
 ---
 
@@ -246,7 +300,7 @@ Or:
 Add error handling to the login flow and update the tests.
 ```
 
-Rexo can inspect the project, use its available tools, request permissions where required, and return the result.
+Rexo inspects the project, uses its available tools, requests permission where required, and returns the result.
 
 ---
 
@@ -272,6 +326,12 @@ json
 jsonl
 ```
 
+And a diagnostic pass, at any time:
+
+```bash
+rexo doctor --verbose
+```
+
 ---
 
 ## 📚 Documentation
@@ -279,47 +339,54 @@ jsonl
 Use the Wiki to explore Rexo in detail.
 
 ### 🚀 Getting Started
-* [Installation](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Installation)
-* [Windows](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Windows)
-* [Linux](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Linux)
-* [macOS](https://github.com/Daksh-Saboo/Rexo-Code/wiki/macOS)
-* [First Run](https://github.com/Daksh-Saboo/Rexo-Code/wiki/First-Run)
-* [Quick Start](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Quick-Start)
+* [Installation](Installation)
+* [Windows](Windows)
+* [Linux](Linux)
+* [macOS](macOS)
+* [Quick Start](Quick-Start)
 
 ### ⚙️ Configuration
-* [Configuration Overview](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Configuration)
-* [Providers](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Providers)
-* [Models](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Models)
-* [Credentials](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Credentials)
-* [Environment Variables](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Environment-Variables)
+* [Configuration Overview](Configuration-Overview)
+* [Global Configuration](Global-Configuration)
+* [Providers](Providers)
+* [Models](Models)
+* [Credentials](Credentials)
+* [Environment Variables](Environment-Variables)
 
 ### 🛠️ Features
-* [CLI Reference](https://github.com/Daksh-Saboo/Rexo-Code/wiki/CLI-Reference)
-* [Tools](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Tools)
-* [Permissions](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Permissions)
-* [Sessions](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Sessions)
-* [Skills](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Skills)
-* [Custom Commands](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Custom-Commands)
-* [MCP](https://github.com/Daksh-Saboo/Rexo-Code/wiki/MCP)
+* [How Rexo Works](How-Rexo-Works)
+* [Agent Loop](Agent-Loop)
+* [Background Jobs](Background-Jobs)
+* [CLI Options](CLI-Options)
+* [Keyboard Shortcuts](Keyboard-Shortcuts)
+* [Permissions & Security](Security-Model)
+* [Session Persistence](Session-Persistence)
+* [MCP](MCP)
+* [Shell Mode](Shell-Mode)
+* [Screenshots & Media](Screenshots)
 
 ### 👨‍💻 Development
-* [Architecture](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Architecture)
-* [Building From Source](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Building-From-Source)
-* [Testing](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Testing)
-* [Contributing](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Contributing)
+* [Architecture](Architecture)
+* [Repository Structure](Repository-Structure)
+* [Building From Source](Building-From-Source)
+* [Testing](Testing)
+* [Contributing](Contributing)
 
 ### 🧰 Help
-* [FAQ](https://github.com/Daksh-Saboo/Rexo-Code/wiki/FAQ)
-* [Troubleshooting](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Troubleshooting)
-* [Security](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Security)
+* [FAQ](FAQ)
+* [Common Problems](Common-Problems)
+* [Provider Errors](Provider-Errors)
+* [Permission Errors](Permission-Errors)
+* [Workspace Errors](Workspace-Errors)
+* [Headless & Clipboard Issues](Headless-Clipboard-Issues)
 
 ---
 
 ## 🗺️ Project
-* [Roadmap](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Roadmap)
-* [Changelog](https://github.com/Daksh-Saboo/Rexo-Code/wiki/Changelog)
+* [Roadmap](Roadmap)
+* [Changelog](Changelog)
 * [Releases](https://github.com/Daksh-Saboo/Rexo-Code/releases)
-* [License](https://github.com/Daksh-Saboo/Rexo-Code/blob/main/LICENSE)
+* [License](License)
 
 ---
 
@@ -331,7 +398,7 @@ If Rexo has been useful to you, support helps fund continued development, testin
 
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/E1E71SEJEY)
 
-You can also support Rexo through [Patreon](https://www.patreon.com/cw/FronoBear).
+You can also support Rexo through [Patreon](https://www.patreon.com/cw/FronoBear). See **[Support](Support)** for every way to help.
 
 ---
 
@@ -345,7 +412,7 @@ Join the Rexo Code community for releases, support, bug reports, feature discuss
 
 <div align="center">
 
-**Rexo Code**  
+**Rexo Code**
 *Your terminal. Your models. Your code.*
 
 Open Source • Provider-Agnostic • Rust • Cross-Platform

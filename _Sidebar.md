@@ -1,6 +1,7 @@
 # ⚡ Rexo Code
 
 * [🏠 Home](Home)
+* [🖼️ Screenshots](Screenshots)
 
 ---
 
@@ -10,7 +11,6 @@
 * [Windows](Windows)
 * [Linux](Linux)
 * [macOS](macOS)
-* [First Run](First-Run)
 * [Quick Start](Quick-Start)
 
 ## ⚙️ Configuration
@@ -26,24 +26,15 @@
 
 * [How Rexo Works](How-Rexo-Works)
 * [Agent Loop](Agent-Loop)
+* [Background Jobs](Background-Jobs)
 * [Project Context](Project-Context)
-* [Tool Calling](Tool-Calling)
-* [Streaming](Streaming)
-* [Headless Mode](Headless-Mode)
+* [MCP](MCP)
 
 ## 🔐 Security
 
 * [Security Model](Security-Model)
-* [Workspace Boundaries](Workspace-Boundaries)
-* [Workspace Trust](Workspace-Trust)
-* [Permission Engine](Permission-Engine)
-* [Command Risk](Command-Risk)
-* [API Keys & Credentials](API-Keys-Credentials)
-* [Security Limitations](Security-Limitations)
-
-## 🧩 Extensibility
-
-* [MCP](MCP)
+* [Permission Errors](Permission-Errors)
+* [Workspace Errors](Workspace-Errors)
 
 ## 💬 Sessions
 
@@ -64,12 +55,7 @@
 
 * [Common Problems](Common-Problems)
 * [Provider Errors](Provider-Errors)
-* [Permission Errors](Permission-Errors)
-* [Workspace Errors](Workspace-Errors)
 * [Headless & Clipboard Issues](Headless-Clipboard-Issues)
-
-## ❓ FAQ
-
 * [FAQ](FAQ)
 
 ## 👨‍💻 Development
@@ -82,8 +68,9 @@
 
 ## 🗺️ Project
 
+* [Roadmap](Roadmap)
 * [Changelog](Changelog)
-* [Releases](Releases)
+* [Releases](https://github.com/Daksh-Saboo/Rexo-Code/releases)
 * [License](License)
 
 ## 💚 Community

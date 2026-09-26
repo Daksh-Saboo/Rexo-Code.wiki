@@ -1,17 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>⚙️ Configuration Overview</h1><p>Rexo Code is designed to work out of the box, while still giving you full control over how the agent behaves.</p><p>Configuration lets you customize providers, models, API keys, permissions, sessions, commands, skills, MCP servers, and other advanced features.</p><hr><h2>🚀 How Configuration Works</h2><p>Rexo Code can be configured through a combination of:</p><ul><li><p><strong>Interactive configuration</strong> — configure Rexo directly from the CLI.</p></li><li><p><strong>Environment variables</strong> — provide API keys and provider settings through your environment.</p></li><li><p><strong>Configuration files</strong> — store persistent settings for your Rexo installation.</p></li><li><p><strong>Custom Commands</strong> — create your own reusable commands.</p></li><li><p><strong>Skills</strong> — extend Rexo with specialized workflows.</p></li><li><p><strong>MCP</strong> — connect Rexo to external tools and services.</p></li><li><p><strong>Hooks</strong> — run custom actions around Rexo events.</p></li></ul><p>You can use only the configuration you need. Rexo does not require a large configuration file to get started.</p><hr><h2>🔑 Providers &amp; API Keys</h2><p>Rexo Code is <strong>provider-agnostic</strong> and supports compatible AI providers through their APIs.</p><p>Provider configuration generally includes:</p>
-Setting | Purpose
--- | --
-Provider | Select the AI service
-Model | Select the model Rexo should use
-API Key | Authenticate with the provider
-Base URL | Use a custom or OpenAI-compatible endpoint
-Model Parameters | Customize supported model behavior
-
-<hr><h2>💡 Keep It Simple</h2><p>Rexo is designed so that advanced configuration is <strong>optional</strong>.</p><p>You can start with a basic provider configuration and progressively customize Rexo as your development workflow becomes more advanced.</p></body></html><!--EndFragment-->
-</body>
-</html># ⚙️ Configuration Overview
+# ⚙️ Configuration Overview
 
 Rexo Code is designed to work out of the box, while still giving you full control over how the agent behaves.
 
@@ -53,10 +40,10 @@ API keys should be stored securely and should **never be committed to a Git repo
 
 See:
 
-* [[Providers](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#)
-* [[Models](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#)
-* [[API Keys](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#)
-* [[Environment Variables](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#)
+* [Providers](Providers)
+* [Models](Models)
+* [API Keys](Credentials)
+* [Environment Variables](Environment-Variables)
 
 ---
 
@@ -120,7 +107,7 @@ Shell-related configuration can control how commands are executed and how users 
 
 Rexo also provides interactive controls for reviewing and managing tool actions.
 
-See [[Shell Mode](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#) for details.
+See [Shell Mode](Shell-Mode) for details.
 
 ---
 

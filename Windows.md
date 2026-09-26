@@ -23,7 +23,7 @@ Before installing Rexo Code, make sure you have:
 
 Download the latest Windows release from the Rexo Code GitHub Releases page:
 
-**[[Rexo Code Releases](https://github.com/Daksh-Saboo/Rexo-Code/releases)](https://github.com/Daksh-Saboo/Rexo-Code/releases)**
+**[Rexo Code Releases](https://github.com/Daksh-Saboo/Rexo-Code/releases)**
 
 Look for the Windows package in the release's **Assets** section.
 
@@ -182,7 +182,7 @@ Rexo will use that location as the active workspace.
 
 ---
 
-# 🛡️ 8. [Workspace Trust](https://chatgpt.com/Security/Workspace-Trust)
+# 🛡️ 8. [Workspace Trust](Security-Model)
 
 When working with a project, Rexo applies its workspace security boundaries.
 
@@ -198,11 +198,11 @@ Rexo also includes:
 
 For more information:
 
-→ **[Workspace Trust](../Security/Workspace-Trust)**
+→ **[Workspace Trust](Security-Model)**
 
-→ **[[Permission Engine](https://chatgpt.com/Security/Permission-Engine)](../Security/Permission-Engine)**
+→ **[Permission Engine](Security-Model)**
 
-→ **[[Security Model](https://chatgpt.com/Security/Security-Model)](../Security/Security-Model)**
+→ **[Security Model](Security-Model)**
 
 ---
 
@@ -361,7 +361,7 @@ If Windows displays a security warning, review the publisher and file location b
 
 If you are a developer and want to build Rexo yourself instead of using the packaged Windows release, see:
 
-→ **[[Building From Source](https://chatgpt.com/Development/Building-From-Source)](../Development/Building-From-Source)**
+→ **[Building From Source](Building-From-Source)**
 
 The source build requires the Rust development environment.
 
@@ -373,14 +373,14 @@ Rexo is now installed.
 
 Continue with:
 
-**[[First Run](https://chatgpt.com/c/First-Run)](First-Run)**
+**[First Run](Quick-Start)**
 Complete the initial configuration.
 
-**[[Quick Start](https://chatgpt.com/c/Quick-Start)](Quick-Start)**
+**[Quick Start](Quick-Start)**
 Run your first real coding task.
 
-**[[Configuration](https://chatgpt.com/Configuration/Configuration-Overview)](../Configuration/Configuration-Overview)**
+**[Configuration](Configuration-Overview)**
 Learn how Rexo stores and resolves configuration.
 
-**[[Providers](https://chatgpt.com/Configuration/Providers)](../Configuration/Providers)**
+**[Providers](Providers)**
 Configure your AI provider and model.

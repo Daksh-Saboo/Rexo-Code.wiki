@@ -136,7 +136,7 @@ When applicable, Rexo can use these instructions while completing tasks.
 
 ---
 
-## 🧠 Context and the [Agent Loop](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)
+## 🧠 Context and the [Agent Loop](Agent-Loop)
 
 Project Context works together with the **Agent Loop**.
 
@@ -162,7 +162,7 @@ Continue
 
 As the agent performs actions, new information can become available and influence subsequent decisions.
 
-See [Agent Loop](#).
+See [Agent Loop](Agent-Loop).
 
 ---
 
@@ -172,11 +172,11 @@ AI models have a finite context capacity.
 
 Large repositories, long conversations, and large tool outputs can consume this capacity.
 
-Rexo provides **[Context & Compact](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)** functionality to help manage long-running sessions.
+Rexo provides **[Context & Compact](Context-Compact)** functionality to help manage long-running sessions.
 
 When necessary, context can be compacted so the session can continue without keeping every previous detail at full size.
 
-See [Context & Compact](#).
+See [Context & Compact](Context-Compact).
 
 ---
 

@@ -183,7 +183,7 @@ Context can contain information such as:
 
 For long sessions, Rexo also provides features such as **Context** and **Compact** to help manage the available context.
 
-See [[Context & Compact](https://chatgpt.com/c/6ab35cda-51c0-83e8-a93a-395511f944c0#)](#).
+See [Context & Compact](Context-Compact).
 
 ---
 
