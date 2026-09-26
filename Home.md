@@ -40,10 +40,11 @@ while keeping a permission and security layer between the model and your machine
   (drag-and-drop into the wiki editor, or commit into this wiki repo's
   images/ folder) and update the path below.
 -->
+## 📸 Rexo in Action
+
 <p align="center">
-  <img src="images/rexo-hero.gif" alt="Rexo Code running in a terminal — full-screen TUI, streaming response, tool-call approval" width="850">
-  <br>
-  <sub><em>Rexo Code's full-screen terminal UI — replace with a real capture.</em></sub>
+  <img src="https://github.com/Daksh-Saboo/Tron-Assets/blob/main/Screenshot%202026-09-26%20084029.jpg?raw=true" width="48%">
+  <img src="https://github.com/Daksh-Saboo/Tron-Assets/blob/main/Screenshot%202026-09-26%20084605.jpg?raw=true" width="48%">
 </p>
 
 ---
